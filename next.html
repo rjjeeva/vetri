@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>She Said YES ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ff4e8b, #ff6ec7);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: 50px;
+            margin-top: 80px;
+        }
+
+        .slider {
+            width: 500px;
+            height: 420px;
+            margin-top: 30px;
+            background-color: aliceblue;
+            border-radius: 15px;
+            max-width: fit-content;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .typing {
+            width: 85%;
+            max-width: 700px;
+            color: white;
+            font-size: 30px;
+            margin: 30px 20px 80px;
+            min-height: 120px;
+        }
+
+        /* Hearts (UNCHANGED) */
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 24px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+
+    <h1>Crush...❤️🎉</h1>
+
+    <div class="slider">
+        <img id="slideImage" src="img1.jpg">
+    </div>
+
+    <div class="typing" id="typingText"></div>
+
+    <script>
+
+        // ❤️ Hearts Falling (no change)
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+
+        // 📸 Images + Descriptions
+        const slides = [
+            {
+                img: "img1.jpg",
+                text: "Those random outings, crowded streets, silly selfies… they meant more than we knew."
+            },
+            {
+                img: "img2.jpg",
+                text: "Two years may sound small, but with you, they became the most beautiful part of my life. ✨"
+            },
+            {
+                img: "img3.jpg",
+                text: "From casual days to special occasions, every moment with you felt different… special."
+            },
+            {
+                img: "img4.jpg",
+                text: "We didn’t realize we were creating memories… we were just living them. 💛"
+            },  {
+                img: "img5.jpg",
+                text: "Late evenings, small rides, simple talks — I miss everything about those days."
+            },
+              {
+                img: "img6.jpg",
+                text: "Watching you like this is my favorite thing. ✨"
+            }
+        ];
+
+        const imgElement = document.getElementById("slideImage");
+        const typingElement = document.getElementById("typingText");
+
+        let currentSlide = 0;
+        let charIndex = 0;
+
+        function typeText() {
+            if (charIndex < slides[currentSlide].text.length) {
+                typingElement.innerHTML += slides[currentSlide].text.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeText, 40);
+            } else {
+                setTimeout(nextSlide, 1500); // wait before next slide
+            }
+        }
+
+        function nextSlide() {
+            currentSlide++;
+
+            if (currentSlide >= slides.length) return;
+
+            imgElement.style.opacity = 0;
+
+            setTimeout(() => {
+                imgElement.src = slides[currentSlide].img;
+                imgElement.style.opacity = 1;
+                typingElement.innerHTML = "";
+                charIndex = 0;
+                typeText();
+            }, 500);
+        }
+
+        // Start first typing
+        setTimeout(typeText, 1000);
+
+    </script>
+
+</body>
+</html>
